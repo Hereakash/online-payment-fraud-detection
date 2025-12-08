@@ -1,0 +1,12 @@
+include README.md
+include LICENSE
+include CONTRIBUTING.md
+include CHANGELOG.md
+include SECURITY.md
+include QUICKSTART.md
+include requirements.txt
+include requirements-dev.txt
+include .env.example
+include sample_data.csv
+include fraud_model.pkl
+recursive-include .github *
