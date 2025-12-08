@@ -34,7 +34,7 @@ setup(
     install_requires=requirements,
     entry_points={
         "console_scripts": [
-            "fraud-detection=app:main",
+            "fraud-detection-validate=validate_setup:main",
         ],
     },
     include_package_data=True,

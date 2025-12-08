@@ -21,29 +21,45 @@ def check_python_version():
 def check_dependencies():
     """Check if all required packages are installed."""
     print("\nChecking dependencies...")
-    required_packages = [
-        'streamlit',
-        'pandas',
-        'numpy',
-        'sklearn',
-        'joblib',
-        'plotly',
-        'folium',
-        'streamlit_folium',
-        'geocoder'
-    ]
+    
+    # Read requirements from requirements.txt
+    required_packages = []
+    try:
+        with open('requirements.txt', 'r') as f:
+            for line in f:
+                line = line.strip()
+                if line and not line.startswith('#'):
+                    # Extract package name (handle version specifiers)
+                    pkg = line.split('==')[0].split('>=')[0].split('<=')[0].split('~=')[0].strip()
+                    # Map package names to import names
+                    import_name = pkg
+                    if pkg == 'scikit-learn':
+                        import_name = 'sklearn'
+                    elif pkg == 'streamlit_folium':
+                        import_name = 'streamlit_folium'
+                    required_packages.append((pkg, import_name))
+    except FileNotFoundError:
+        # Fallback to hardcoded list if requirements.txt is not found
+        required_packages = [
+            ('streamlit', 'streamlit'),
+            ('pandas', 'pandas'),
+            ('numpy', 'numpy'),
+            ('scikit-learn', 'sklearn'),
+            ('joblib', 'joblib'),
+            ('plotly', 'plotly'),
+            ('folium', 'folium'),
+            ('streamlit_folium', 'streamlit_folium'),
+            ('geocoder', 'geocoder')
+        ]
     
     missing_packages = []
-    for package in required_packages:
+    for pkg_name, import_name in required_packages:
         try:
-            if package == 'sklearn':
-                __import__('sklearn')
-            else:
-                __import__(package)
-            print(f"✓ {package} is installed")
+            __import__(import_name)
+            print(f"✓ {pkg_name} is installed")
         except ImportError:
-            print(f"✗ {package} is NOT installed")
-            missing_packages.append(package)
+            print(f"✗ {pkg_name} is NOT installed")
+            missing_packages.append(pkg_name)
     
     if missing_packages:
         print(f"\nMissing packages: {', '.join(missing_packages)}")

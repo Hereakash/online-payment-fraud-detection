@@ -22,7 +22,7 @@ install-dev:
 run:
 	streamlit run app.py
 
-test:
+test: install-dev
 	pytest
 
 lint:

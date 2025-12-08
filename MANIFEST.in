@@ -6,6 +6,7 @@ include SECURITY.md
 include QUICKSTART.md
 include requirements.txt
 include requirements-dev.txt
+include .env.example
 include sample_data.csv
 include fraud_model.pkl
 recursive-include .github *
