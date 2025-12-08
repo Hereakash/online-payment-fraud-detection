@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "online-payment-fraud-detection"
+version = "1.0.0"
+description = "AI-powered fraud detection system for online payment transactions"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "Hereakash", email = ""},
+]
+keywords = ["fraud detection", "machine learning", "payment", "security", "streamlit"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Office/Business :: Financial",
+]
+dependencies = [
+    "scikit-learn",
+    "pandas",
+    "numpy",
+    "joblib",
+    "plotly",
+    "streamlit",
+    "streamlit-folium",
+    "folium",
+    "geocoder",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=3.0.0",
+    "black>=22.0.0",
+    "flake8>=4.0.0",
+    "pylint>=2.12.0",
+    "mypy>=0.950",
+]
+
+[project.urls]
+Homepage = "https://github.com/Hereakash/online-payment-fraud-detection"
+"Bug Reports" = "https://github.com/Hereakash/online-payment-fraud-detection/issues"
+"Source" = "https://github.com/Hereakash/online-payment-fraud-detection"
+
+[tool.black]
+line-length = 120
+target-version = ['py38', 'py39', 'py310', 'py311']
+
+[tool.isort]
+profile = "black"
+line_length = 120
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --cov=. --cov-report=html --cov-report=term"
