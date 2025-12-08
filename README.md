@@ -409,6 +409,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-**Made with ❤️ by [Hereakash](https://github.com/Hereakash)**
+**Made with ❤️ by [Hereakash](https://github.com/Hereakash)** and [Devax27](https://github.com/Devax27)**
 
 *If you find this project helpful, please consider giving it a ⭐ on GitHub!*
