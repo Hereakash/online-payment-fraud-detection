@@ -19,8 +19,11 @@ A comprehensive machine learning-based fraud detection system for online payment
 - [Project Structure](#project-structure)
 - [API Reference](#api-reference)
 - [Contributing](#contributing)
+- [Security](#security)
 - [License](#license)
 - [Acknowledgments](#acknowledgments)
+
+> 🚀 **New to this project?** Check out the [Quick Start Guide](QUICKSTART.md) to get up and running in 5 minutes!
 
 ## 🎯 Overview
 
@@ -114,7 +117,11 @@ The application provides an easy-to-use interface for entering transaction detai
 
 4. **Verify installation**
    ```bash
+   # Quick verification
    python -c "import streamlit; import sklearn; import pandas; print('All packages installed successfully!')"
+   
+   # Or run the comprehensive validation script
+   python validate_setup.py
    ```
 
 ### Docker Installation (Optional)
@@ -255,15 +262,33 @@ online-payment-fraud-detection/
 ├── fraud_model.pkl                     # Trained ML model (serialized)
 ├── Online Payments Fraud Detection.ipynb  # Jupyter notebook for model training
 ├── requirements.txt                    # Python dependencies
+├── requirements-dev.txt                # Development dependencies
+│
 ├── README.md                          # Project documentation (this file)
-├── LICENSE                            # MIT License
+├── QUICKSTART.md                      # Quick start guide
 ├── CONTRIBUTING.md                    # Contribution guidelines
+├── CHANGELOG.md                       # Version history
+├── SECURITY.md                        # Security policies
+├── LICENSE                            # MIT License
+│
+├── Dockerfile                         # Docker container configuration
+├── docker-compose.yml                 # Docker Compose configuration
+├── .dockerignore                      # Docker ignore rules
 ├── .gitignore                         # Git ignore rules
+├── .env.example                       # Environment variables template
+│
+├── setup.py                           # Package installation script
+├── validate_setup.py                  # Setup validation script
+├── sample_data.csv                    # Example CSV for testing
+│
+├── .github/                           # GitHub configuration
+│   └── workflows/
+│       └── ci.yml                     # CI/CD pipeline
 │
 ├── prediction_history.csv             # Generated transaction history (after first run)
 │
 └── data/                              # Dataset directory (optional)
-    └── onlinefrauds.csv              # Training dataset
+    └── onlinefrauds.csv              # Training dataset (not included)
 ```
 
 ## 🔧 API Reference
@@ -335,6 +360,17 @@ We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for deta
 5. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
 6. Push to the branch (`git push origin feature/AmazingFeature`)
 7. Open a Pull Request
+
+## 🔒 Security
+
+Security is a top priority for a fraud detection system. Please see [SECURITY.md](SECURITY.md) for:
+
+- Reporting security vulnerabilities
+- Security best practices
+- Deployment security guidelines
+- Compliance considerations
+
+**Important**: Never commit real transaction data or API keys to the repository.
 
 ## 📄 License
 
