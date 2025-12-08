@@ -35,8 +35,6 @@ def check_dependencies():
                     import_name = pkg
                     if pkg == 'scikit-learn':
                         import_name = 'sklearn'
-                    elif pkg == 'streamlit_folium':
-                        import_name = 'streamlit_folium'
                     required_packages.append((pkg, import_name))
     except FileNotFoundError:
         # Fallback to hardcoded list if requirements.txt is not found

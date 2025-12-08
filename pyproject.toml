@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.8"
 license = {text = "MIT"}
 authors = [
-    {name = "Hereakash", email = ""},
+    {name = "Hereakash"},
 ]
 keywords = ["fraud detection", "machine learning", "payment", "security", "streamlit"]
 classifiers = [
@@ -27,6 +27,8 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
     "Topic :: Office/Business :: Financial",
 ]
+# Note: Dependencies are duplicated from requirements.txt for PEP 517/518 compliance.
+# Keep both files in sync when updating dependencies.
 dependencies = [
     "scikit-learn",
     "pandas",

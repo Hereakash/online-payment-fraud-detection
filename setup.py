@@ -10,7 +10,6 @@ setup(
     name="online-payment-fraud-detection",
     version="1.0.0",
     author="Hereakash",
-    author_email="",
     description="AI-powered fraud detection system for online payment transactions",
     long_description=long_description,
     long_description_content_type="text/markdown",
